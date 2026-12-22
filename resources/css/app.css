@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  body { @apply bg-background text-on-background font-sans text-body-md; }
+  [hidden] { display: none !important; }
+
+  /* Cincin fokus ganda: putih di dalam, hijau di luar. */
+  :focus-visible { outline: 3px solid #07594D; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF; }
+  h1:focus-visible, main:focus-visible { outline: none; box-shadow: none; }
+
+  dialog { @apply m-auto w-[calc(100%-32px)] max-w-md rounded-card border border-outline-variant bg-surface p-0 text-on-surface; max-height: calc(100dvh - 32px); }
+  dialog::backdrop { background: rgb(22 37 31 / 0.5); }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-space-2 rounded-control border border-transparent px-space-4 py-space-2 text-center text-label-lg transition-colors duration-150 ease-out; }
+  .btn-sm { @apply px-space-3 text-label-md; }
+  .btn:disabled, .btn[aria-disabled='true'] { @apply cursor-not-allowed opacity-50; }
+  .btn-primary { @apply bg-primary text-on-primary; }
+  .btn-primary:hover:not(:disabled) { @apply bg-primary-hover; }
+  .btn-secondary { @apply border-outline bg-surface text-on-surface; }
+  .btn-secondary:hover:not(:disabled) { @apply bg-surface-container; }
+  .btn-quiet { @apply bg-surface-container text-on-surface; }
+  .btn-quiet:hover:not(:disabled) { @apply bg-outline-variant; }
+  .btn-outline { @apply border-2 border-primary bg-surface text-primary; }
+  .btn-outline:hover:not(:disabled) { @apply bg-success-container; }
+  .btn-soft { @apply border-primary bg-success-container text-success; }
+  .btn-soft:hover:not(:disabled) { @apply bg-primary text-on-primary; }
+  .btn-warning { @apply border-warning bg-warning-container text-warning; }
+  .btn-warning:hover:not(:disabled) { @apply bg-warning text-on-primary; }
+  .btn-danger-soft { @apply border-error bg-error-container text-error; }
+  .btn-danger-soft:hover:not(:disabled) { @apply bg-error text-on-primary; }
+  .btn-danger { @apply bg-error text-on-primary; }
+  .btn-danger:hover:not(:disabled) { @apply opacity-90; }
+
+  .badge { @apply inline-flex shrink-0 items-center rounded-control px-space-3 py-space-1 text-label-md; }
+  .badge-active { @apply bg-primary text-on-primary; }
+  .badge-success { @apply bg-success-container text-success; }
+  .badge-warning { @apply bg-warning-container text-warning; }
+  .badge-error { @apply bg-error-container text-error; }
+  .badge-neutral { @apply bg-neutral-container text-on-surface; }
+
+  .card { @apply rounded-card border border-outline-variant bg-surface; }
+  .input { @apply min-h-[44px] w-full rounded-control border border-outline bg-surface px-space-3 py-space-2 text-body-md text-on-surface; }
+  .input:disabled { @apply cursor-not-allowed border-outline-variant bg-surface-container text-on-surface-variant; }
+  .input[aria-invalid='true'] { @apply border-2 border-error; }
+  .field { @apply flex flex-col gap-space-2; }
+  .field-label { @apply text-label-md text-on-surface; }
+  .field-error { @apply text-body-sm text-error; }
+  .hint { @apply text-body-sm text-on-surface-variant; }
+  .page-title { @apply text-headline-lg-mobile text-on-surface md:text-headline-lg; }
+  .link { @apply font-semibold text-primary underline underline-offset-2; }
+  .notice { @apply flex flex-wrap items-center justify-between gap-space-3 rounded-card border p-space-4 text-body-md; }
+  .notice-warning { @apply border-warning bg-warning-container text-warning; }
+  .notice-error { @apply border-error bg-error-container text-error; }
+  .notice-success { @apply border-primary bg-success-container text-success; }
+  .choice { @apply flex min-h-[44px] cursor-pointer items-center gap-space-3 rounded-control border border-outline bg-surface p-space-3 hover:bg-surface-container; }
+  .choice input { @apply h-5 w-5 shrink-0 accent-primary; }
+  .choice:has(input:focus-visible) { outline: 3px solid #07594D; outline-offset: 2px; }
+
+  /* Tabel yang berubah menjadi baris bertumpuk dengan label kolom pada layar sempit. */
+  .data-table { @apply w-full border-collapse text-left; }
+  .data-table th { @apply border-b border-outline-variant bg-surface-container px-space-4 py-space-3 text-label-md; }
+  .data-table td { @apply px-space-4 py-space-3 align-middle; }
+  .data-table tbody tr + tr { @apply border-t border-outline-variant; }
+  .data-table .num { @apply text-right tabular-nums; }
+  @media (max-width: 767px) {
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; }
+    .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .data-table tr { @apply p-space-4; }
+    .data-table td, .data-table .num { @apply flex items-center justify-between gap-space-4 px-0 py-space-1 text-right; }
+    .data-table td::before { content: attr(data-label); @apply shrink-0 text-left text-label-md text-on-surface-variant; }
+    .data-table td.actions { @apply flex-wrap justify-start pt-space-2; }
+    .data-table td.actions::before, .data-table td:empty { display: none; }
+  }
+
+  /* Nomor TV mengikuti lebar layar dan jumlah poli agar semua baris tetap terlihat. */
+  .tv-number { font-size: clamp(2rem, min(5vw, calc(52vh / var(--rows, 5))), 9rem); line-height: 1.05; letter-spacing: -1px; font-weight: 700; }
+  .skeleton { @apply rounded-control bg-neutral-container; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  body:has(#print-area) > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; }
+}
